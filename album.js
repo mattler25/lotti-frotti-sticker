@@ -313,6 +313,12 @@ function scheduleFlight(minimum, variation) {
   }, minimum + Math.random() * variation);
 }
 
-sleigh.addEventListener('animationend', () => { sleigh.hidden = true; });
-sleigh.addEventListener('animationcancel', () => { sleigh.hidden = true; });
+function finishFlight(event) {
+  if (event.target === sleigh && event.animationName === 'fly-sleigh') {
+    sleigh.hidden = true;
+  }
+}
+
+sleigh.addEventListener('animationend', finishFlight);
+sleigh.addEventListener('animationcancel', finishFlight);
 scheduleFlight(5000, 6500);

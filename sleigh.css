@@ -3,29 +3,134 @@
   z-index: 3;
   left: 0;
   top: 0;
-  width: clamp(10rem, 40vw, 19rem);
-  height: auto;
+  width: clamp(11rem, 43vw, 22rem);
+  aspect-ratio: 2;
   pointer-events: none;
-  filter: drop-shadow(0 .2rem .35rem #23433340);
+  filter: drop-shadow(0 .28rem .32rem #23433346);
 }
 .sleigh[data-direction="right"] {
-  --start-x: calc(-100% - 1rem);
+  --start-x: calc(-120% - 1rem);
   --end-x: calc(100vw + 1rem);
   --facing: 1;
-  --tilt: -5deg;
+  --bank: -5deg;
 }
 .sleigh[data-direction="left"] {
   --start-x: calc(100vw + 1rem);
-  --end-x: calc(-100% - 1rem);
+  --end-x: calc(-120% - 1rem);
   --facing: -1;
-  --tilt: 5deg;
+  --bank: 5deg;
 }
 .sleigh:not([hidden]) { animation: fly-sleigh var(--flight-duration) linear both; }
-@keyframes fly-sleigh {
-  0% { transform: translate3d(var(--start-x), var(--start-y), 0) rotate(var(--tilt)) scaleX(var(--facing)); }
-  50% { transform: translate3d(calc(50vw - 50%), var(--mid-y), 0) scaleX(var(--facing)); }
-  100% { transform: translate3d(var(--end-x), var(--end-y), 0) rotate(var(--tilt)) scaleX(var(--facing)); }
+
+.sleigh-scene, .sleigh-art, .sleigh-rider, .sleigh-frotti, .sleigh-trail {
+  position: absolute;
+  inset: 0;
 }
+.sleigh-scene { transform: scaleX(var(--facing)); }
+.sleigh-art { background: url("schlitten.png") center / 100% 100% no-repeat; }
+
+/* The original illustration is clipped at the joints so the parts can move. */
+.sleigh-rider {
+  transform-origin: 34% 72%;
+  animation: sleigh-glide 1.65s ease-in-out infinite;
+}
+.sleigh-rider-base {
+  clip-path: polygon(12.5% 0%, 46.56% 0%, 46.56% 37.5%, 41.72% 37.5%, 40.63% 44.06%, 39.53% 47.19%, 41.09% 52.19%, 42.97% 54.38%, 40.31% 57.5%, 41.25% 62.19%, 43.91% 63.13%, 54.38% 64.69%, 54.38% 100%, 12.5% 100%);
+}
+.sleigh-wave {
+  clip-path: polygon(40.31% 45.31%, 40.47% 41.88%, 42.97% 38.13%, 46.56% 38.75%, 46.41% 46.56%, 44.22% 48.13%, 42.81% 50%, 41.72% 51.88%, 40.94% 50.94%, 39.69% 47.19%);
+  transform-origin: 41% 48%;
+  animation: sleigh-wave 2.1s ease-in-out infinite;
+}
+.sleigh-reins {
+  clip-path: polygon(40.16% 54.69%, 43.13% 53.44%, 45.94% 54.06%, 53.44% 58.44%, 57.5% 60%, 62.19% 61.56%, 66.41% 61.56%, 68.28% 60%, 69.22% 61.56%, 69.22% 66.88%, 66.09% 67.5%, 57.5% 68.13%, 50.16% 66.56%, 43.59% 63.75%, 40.63% 60.63%);
+  transform-origin: 55% 60%;
+  animation: sleigh-reins 1.65s ease-in-out infinite;
+}
+.sleigh-frotti { animation: sleigh-bound .86s ease-in-out infinite; }
+.sleigh-frotti-base {
+  clip-path: polygon(62.03% 0%, 100% 0%, 100% 69.69%, 92.34% 70.31%, 86.72% 73.44%, 85.31% 75%, 82.66% 76.88%, 79.38% 79.06%, 73.75% 80.63%, 70.78% 78.75%, 68.59% 74.69%, 70.16% 69.69%, 67.66% 67.19%, 66.88% 61.25%, 62.03% 59.69%);
+}
+.sleigh-leg-back {
+  clip-path: polygon(55% 68.75%, 64.69% 68.75%, 67.5% 67.5%, 71.25% 68.44%, 74.06% 73.44%, 71.56% 79.06%, 68.91% 83.13%, 54.69% 86.25%);
+  transform-origin: 70% 71%;
+  animation: sleigh-kick-back .86s ease-in-out infinite;
+}
+.sleigh-leg-front {
+  clip-path: polygon(80.63% 72.19%, 84.53% 69.06%, 88.44% 70.94%, 95.47% 70.94%, 96.09% 87.5%, 85.63% 88.75%, 84.69% 83.75%, 81.88% 78.44%);
+  transform-origin: 85% 72%;
+  animation: sleigh-kick-front .86s ease-in-out infinite;
+}
+.sleigh-nose {
+  position: absolute;
+  left: 86%;
+  top: 40.5%;
+  width: 6%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff6d41aa, #ff965b00 72%);
+  animation: sleigh-glow 1.8s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+  translate: -50% -50%;
+}
+.sleigh-trail span {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  width: var(--size);
+  aspect-ratio: 1;
+  background: #fff4c7;
+  filter: drop-shadow(0 0 .24rem #e5a845);
+  clip-path: polygon(50% 0, 62% 37%, 100% 50%, 62% 63%, 50% 100%, 38% 63%, 0 50%, 38% 37%);
+  animation: sleigh-spark 1.35s var(--delay) linear infinite;
+}
+.sleigh-trail span:nth-child(1) { --left: 11%; --top: 75%; --size: .64rem; --delay: -.2s; }
+.sleigh-trail span:nth-child(2) { --left: 10%; --top: 81%; --size: .43rem; --delay: -.84s; }
+.sleigh-trail span:nth-child(3) { --left: 12%; --top: 86%; --size: .55rem; --delay: -1.15s; }
+.sleigh-trail span:nth-child(4) { --left: 7%; --top: 72%; --size: .33rem; --delay: -.6s; }
+.sleigh-trail span:nth-child(5) { --left: 9%; --top: 90%; --size: .42rem; --delay: -1.01s; }
+.sleigh-trail span:nth-child(6) { --left: 12%; --top: 78%; --size: .3rem; --delay: -.47s; }
+
+@keyframes fly-sleigh {
+  0% { transform: translate3d(var(--start-x), var(--start-y), 0) rotate(var(--bank)); }
+  50% { transform: translate3d(calc(50vw - 50%), var(--mid-y), 0); }
+  100% { transform: translate3d(var(--end-x), var(--end-y), 0) rotate(var(--bank)); }
+}
+@keyframes sleigh-glide {
+  0%, 100% { transform: translateY(1%) rotate(-1deg); }
+  50% { transform: translateY(-1.6%) rotate(1.1deg); }
+}
+@keyframes sleigh-wave {
+  0%, 42%, 100% { transform: rotate(0); }
+  12%, 32% { transform: rotate(-19deg); }
+  22% { transform: rotate(9deg); }
+}
+@keyframes sleigh-reins {
+  0%, 100% { transform: rotate(-.8deg); }
+  50% { transform: rotate(1deg); }
+}
+@keyframes sleigh-bound {
+  0%, 100% { transform: translateY(1.2%); }
+  42% { transform: translateY(-2.5%); }
+}
+@keyframes sleigh-kick-back {
+  0%, 100% { transform: rotate(-9deg); }
+  45% { transform: rotate(19deg); }
+}
+@keyframes sleigh-kick-front {
+  0%, 100% { transform: rotate(15deg); }
+  45% { transform: rotate(-14deg); }
+}
+@keyframes sleigh-glow {
+  from { opacity: .12; }
+  to { opacity: .8; }
+}
+@keyframes sleigh-spark {
+  0% { transform: translate(0, 0) scale(.45); opacity: 0; }
+  25% { opacity: .95; }
+  100% { transform: translate(-2.3rem, .55rem) rotate(65deg) scale(.2); opacity: 0; }
+}
+
 .holiday-greeting {
   margin: .4rem 0 .8rem;
   padding: .75rem .9rem;
