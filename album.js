@@ -1,6 +1,32 @@
 'use strict';
 
 const total = 24;
+// The bonus stickers were shuffled once so each door has the same extra on every device.
+const everydayStickers = [
+  ['19', 'Ich bin stolz auf dich!'],
+  ['20', 'Ich vermiss dich.'],
+  ['12', 'Oh nein …'],
+  ['07', 'Einen Moment!'],
+  ['10', 'Erzähl weiter!'],
+  ['11', 'Wie bitte?!'],
+  ['06', 'Bin dabei!'],
+  ['21', 'Ich bin für dich da.'],
+  ['04', 'Kein Ding!'],
+  ['09', 'Bis später!'],
+  ['02', 'Danke!'],
+  ['01', 'Alles klar!'],
+  ['16', 'Heute ist mir alles zu viel.'],
+  ['14', 'Wie peinlich.'],
+  ['05', 'Nein, danke.'],
+  ['13', 'Na klar …'],
+  ['17', 'Geschafft!'],
+  ['15', 'Ich kann nicht mehr 😂'],
+  ['18', 'Ich drück dir die Daumen!'],
+  ['22', 'Alles Gute!'],
+  ['08', 'Gut angekommen!'],
+  ['03', 'Sorry!'],
+  ['23', 'Schick mir das!'],
+];
 const openingTimes = Array.from({ length: total }, (_, index) =>
   Date.parse('2026-12-' + String(index + 1).padStart(2, '0') + 'T00:00:00+01:00')
 );
@@ -223,9 +249,13 @@ function showDoor(day) {
   if (day === 24) {
     cards.splice(1, 0, jumpToLetter('Zum Weihnachtsbrief am Baum', christmasLetterTitle, firstOpen));
     cards.push(makeBonusGallery());
-  } else if (firstOpen) {
-    const newLetter = secretLetters.find((letter) => Number(letter.dataset.after) === progress.value);
-    if (newLetter) cards.unshift(jumpToLetter('Lotti hat dir einen Brief geschrieben!', newLetter.querySelector('summary')));
+  } else {
+    const [id, label] = everydayStickers[day - 1];
+    cards.push(makeCard('alltag-' + id, 'Extra-Sticker · ' + label));
+    if (firstOpen) {
+      const newLetter = secretLetters.find((letter) => Number(letter.dataset.after) === progress.value);
+      if (newLetter) cards.unshift(jumpToLetter('Lotti hat dir einen Brief geschrieben!', newLetter.querySelector('summary')));
+    }
   }
   const animate = firstOpen && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   cardList.replaceChildren(...cards);
