@@ -1,83 +1,76 @@
-.secret-mail { margin-top: 2rem; }
+.album-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 31%);
+  grid-template-areas: "title post" "intro post";
+  column-gap: clamp(1rem, 4vw, 2rem);
+  row-gap: .85rem;
+  align-items: start;
+  padding: clamp(.95rem, 4vw, 2.25rem);
+}
+.header-title { grid-area: title; }
+.header-title h1 { font-size: clamp(2rem, 5.5vw, 3.45rem); text-wrap: balance; }
+.header-intro { grid-area: intro; width: min(100%, 43ch); margin-inline: auto; }
+.header-post {
+  grid-area: post;
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  padding: .55rem .48rem .65rem;
+  border: 1px solid #a6b79799;
+  border-radius: 1.15rem;
+  background: radial-gradient(ellipse at 50% 28%, #fff4d9, #eef0dd 78%);
+}
+.christmas-tree {
+  position: relative;
+  width: min(100%, 11.5rem);
+  margin: 0 auto;
+}
+.christmas-tree img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 .17rem .15rem #34412b29);
+}
+.secret-mail { text-align: left; }
+.secret-mail h2 {
+  margin: .25rem .15rem .5rem;
+  font-size: clamp(1.05rem, 3vw, 1.28rem);
+}
 .winter-envelope {
-  margin: .65rem 0 0;
-  padding: .3rem .9rem;
-  border: 1px solid #bca777;
-  border-radius: .8rem;
+  margin: .38rem 0 0;
+  padding: .05rem .52rem;
+  border: 1px solid #bea679;
+  border-radius: .55rem;
   background: #fff8e7;
   color: #3f4734;
+  text-align: left;
+  font-size: .86rem;
+  overflow-wrap: anywhere;
 }
-.winter-envelope summary { padding: .5rem 0; cursor: pointer; font-weight: 700; }
-.winter-envelope summary span { color: #8e413c; margin-inline: .2rem; }
-.winter-envelope[open] { padding-bottom: .65rem; }
-.frotti-ps { color: #385843; font: italic 1.03rem/1.45 'Segoe Print', 'Comic Sans MS', cursive; }
-.winter-yard {
-  margin-top: 2rem;
-  padding: .7rem clamp(.55rem, 2.5vw, 1.2rem) 1.1rem;
-  border: 1px solid #bdcdb9;
-  border-radius: 1.2rem;
-  background: linear-gradient(168deg, #d5e5de, #eff2e6 65%, #f8f5ea);
-}
-.winter-stage {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(5.4rem, 1fr) minmax(8rem, 1.6fr);
-  align-items: start;
-  gap: .35rem;
-  padding-top: .3rem;
-}
-.winter-drift {
-  position: absolute;
-  top: 7.55rem;
-  inset-inline: 0;
-  height: 1.6rem;
-  border-radius: 50%;
-  background: #fffff7bb;
-}
-.snowman-scene, .tree-scene { position: relative; min-width: 0; text-align: center; }
-.snowman {
-  position: relative;
-  display: block;
-  margin: 0 auto;
-  width: 5.35rem;
-  height: 8.8rem;
-  border: 0;
-  border-radius: 1rem;
-  background: transparent;
-}
-.snowman > span { position: absolute; }
-.snowman-head, .snowman-body {
-  background: radial-gradient(circle at 35% 30%, #fffef3 42%, #c9dddc 100%);
-  border: 1px solid #859f98;
-  border-radius: 50%;
-}
-.snowman-body { width: 74%; height: 44%; left: 13%; bottom: 0; }
-.snowman-head { width: 60%; height: 36%; left: 20%; bottom: 35%; z-index: 1; }
-.snowman-head::after, .snowman-body::after {
-  content: '';
-  position: absolute;
-  border-radius: 50%;
-  width: .31rem;
-  height: .33rem;
-  background: #334c45;
-}
-.snowman-head::after { top: 38%; left: 28%; box-shadow: 1.05rem 0 #334c45, .38rem .88rem 0 -.06rem #334c45, .68rem .88rem 0 -.06rem #334c45; }
-.snowman-body::after { top: 34%; left: 46%; box-shadow: 0 .71rem #334c45; }
-.snowman-hat {
-  top: 13%; left: 31%; z-index: 3;
-  width: 41%; height: 23%;
-  border-radius: .32rem .32rem .12rem .12rem;
-  background: linear-gradient(#2b4a41 72%, #a8473e 72%);
-  transform: rotate(-11deg);
-}
-.snowman-hat::after { content: ''; position: absolute; inset: 89% -25% auto; height: .38rem; border-radius: 1rem; background: #2b4a41; }
-.snowman-scarf { z-index: 2; top: 62%; left: 24%; width: 54%; height: 8%; border-radius: .2rem .3rem .5rem .5rem; background: #a8473e; transform: rotate(6deg); }
-.snowman-scarf::after { content: ''; position: absolute; right: 13%; top: 67%; width: .67rem; height: 1.25rem; transform: rotate(-11deg); background: repeating-linear-gradient(#a8473e 0 .34rem,#efc38a .35rem .43rem); border-radius: 0 0 .2rem .2rem; }
-.snowman-carrot {
-  z-index: 4; top: 47%; left: 49%; width: 25%; height: 11%;
-  background: linear-gradient(110deg, #ed812e, #bc4c1d);
-  clip-path: polygon(0 12%, 100% 65%, 5% 81%);
-  transform-origin: 18% 48%;
+.winter-envelope summary { padding: .44rem 0; cursor: pointer; font-weight: 700; }
+.winter-envelope summary span { color: #8e413c; margin-right: .15rem; }
+.winter-envelope[open] { padding-bottom: .5rem; }
+.winter-envelope p, .frotti-ps { margin-inline: .11rem; }
+.winter-envelope .frotti-ps { color: #385843; font: italic .96rem/1.44 'Segoe Print', 'Comic Sans MS', cursive; }
+.christmas-letter { border-color: #aa7256; }
+@media (max-width: 540px) {
+  .album-header {
+    grid-template-columns: minmax(0, 1fr) clamp(5.15rem, 26vw, 8rem);
+    grid-template-areas: "title title" "intro tree" "mail mail" "finale finale";
+    column-gap: .6rem;
+    row-gap: .5rem;
+  }
+  .header-title h1 { font-size: clamp(1.9rem, 7.5vw, 2.7rem); }
+  .header-post { display: contents; }
+  .header-intro { text-align: left; font-size: .92rem; }
+  .christmas-tree {
+    grid-area: tree;
+    margin-top: .45rem;
+    border-radius: .8rem;
+    background: radial-gradient(ellipse, #fff4d9, #eef0dd66 72%, transparent);
+  }
+  .secret-mail { grid-area: mail; margin-top: .4rem; }
+  .christmas-letter { grid-area: finale; }
 }
 .frotti-face {
   width: 3.2rem;
@@ -85,38 +78,12 @@
   background: url('figuren.png') left center / 209.009% 100% no-repeat;
   pointer-events: none;
 }
-.snowman-frotti { z-index: 5; top: 68%; left: -16%; opacity: 0; }
-.snowman.is-rescuing .snowman-carrot { animation: carrot-rescue 1.95s linear both; }
-.snowman.is-rescuing .snowman-frotti { animation: frotti-rescue 1.95s ease-in-out both; }
-@keyframes carrot-rescue {
-  0%, 9%, 86%, 100% { transform: none; }
-  30%, 51% { transform: translate(-.6rem, 3.4rem) rotate(105deg); }
-  36% { transform: translate(-.65rem, 3.15rem) rotate(111deg); }
-  68% { transform: translate(-.8rem, 1.2rem) rotate(55deg); }
-}
-@keyframes frotti-rescue {
-  0%, 20% { transform: translateX(-1rem) scale(.8); opacity: 0; }
-  37% { transform: translate(.75rem,-1rem) rotate(-8deg); opacity: 1; }
-  51% { transform: translate(1.1rem,.35rem) rotate(8deg); opacity: 1; }
-  66% { transform: translate(1.55rem,-2.4rem) rotate(-12deg); opacity: 1; }
-  79% { transform: translate(1.4rem,-1.75rem); opacity: 1; }
-  92%, 100% { transform: translate(.3rem,.6rem) scale(.8); opacity: 0; }
-}
-.christmas-tree { position: relative; margin: 0 auto; width: min(100%, 8.5rem); height: 8.8rem; }
-.christmas-tree::after { content: ''; position: absolute; inset: 83% 45% 0; border-radius: .15rem; background: #76523d; }
-.tree-green { position: absolute; inset: 15% 1% 9%; background: linear-gradient(130deg,#528166,#284f40); clip-path: polygon(50% 0,71% 34%,62% 33%,83% 63%,72% 61%,100% 100%,0 100%,28% 61%,17% 63%,38% 33%,29% 34%); z-index: 1; }
-.tree-star { position: absolute; inset: -7% 0 auto; font-size: 2rem; color: #99794d; z-index: 2; }
-.tree-string { position: absolute; z-index: 2; height: 17%; border-bottom: 1px solid #b6c49b; border-radius: 50%; }
-.tree-string-top { inset: 33% 32% auto; }
-.tree-string-bottom { inset: 51% 21% auto; }
-.tree-bulb { position: absolute; z-index: 3; top: var(--y); left: var(--x); display: block; width: .37rem; aspect-ratio: 1; border-radius: 50%; background: #789484; transform: translate(-50%,-50%); }
+.tree-bulb { position: absolute; z-index: 3; top: var(--y); left: var(--x); display: block; width: clamp(.22rem, .75vw, .4rem); aspect-ratio: 1; border-radius: 50%; background: transparent; transform: translate(-50%,-50%); }
 .christmas-tree[data-lit] .tree-bulb { background: #fff4aa; box-shadow: 0 0 .55rem .14rem #ffc75a; }
 .christmas-tree[data-lit] .tree-bulb:nth-child(3n) { background: #ffc6a3; box-shadow: 0 0 .55rem .14rem #ff9c6a; }
-.christmas-tree[data-lit] .tree-star { color: #9b5618; text-shadow: 0 0 .7rem #ffcf58; }
 .christmas-tree.is-celebrating .tree-bulb { animation: tree-light 1.2s calc(var(--i) * .09s) both; }
-.christmas-tree.is-celebrating .tree-star { animation: tree-light 1.1s .5s both; }
 @keyframes tree-light { from { opacity: .25; } 45% { opacity: 1; filter: brightness(1.25); } }
-.christmas-letter { grid-column: 1 / -1; text-align: left; }
+
 .snowball-scene {
   position: fixed; z-index: 4; top: var(--landing-y); left: var(--landing-x);
   width: 3.5rem; height: 3.5rem; pointer-events: none;
@@ -141,9 +108,4 @@
 @keyframes snowball-puff { 0% { opacity: 0; transform: scale(.5); } 24% { opacity: 1; transform: scale(1.45); } 100% { transform: scale(1.65); } }
 @keyframes frotti-peek { 0%, 100% { opacity: 0; transform: translateY(.65rem) scale(.68); } 25%, 73% { opacity: 1; transform: translateY(-.9rem) rotate(-9deg); } }
 .winter-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-@media (prefers-reduced-motion: reduce) {
-  .christmas-tree.is-celebrating .tree-bulb, .christmas-tree.is-celebrating .tree-star { animation: none; }
-  .snowman.is-rescuing .snowman-carrot { animation: none; }
-  .snowman.is-rescuing .snowman-frotti { animation: frotti-appear 1.3s both; }
-}
-@keyframes frotti-appear { 18%, 78% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .christmas-tree.is-celebrating .tree-bulb { animation: none; } }

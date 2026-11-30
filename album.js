@@ -364,18 +364,6 @@ mascots.addEventListener('animationend', (event) => {
   if (event.animationName === 'mascot-spark') mascots.classList.remove('is-hopping');
 });
 
-const snowman = document.querySelector('#snowman');
-const snowmanMessage = document.querySelector('#snowman-message');
-snowman.addEventListener('click', () => {
-  snowmanMessage.textContent = '';
-  snowman.classList.add('is-rescuing');
-});
-snowman.addEventListener('animationend', (event) => {
-  if (event.animationName !== 'frotti-rescue' && event.animationName !== 'frotti-appear') return;
-  snowman.classList.remove('is-rescuing');
-  snowmanMessage.textContent = 'Frotti hat dem Schneemann die Karottennase wieder angesteckt!';
-});
-
 const snowballScene = document.querySelector('#snowball-scene');
 const snowball = document.querySelector('#snowball');
 const snowballMessage = document.querySelector('#snowball-message');
