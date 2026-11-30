@@ -45,6 +45,8 @@ const sleigh = document.querySelector('#sleigh');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const secretMail = document.querySelector('#secret-mail');
 const secretLetters = Array.from(secretMail.querySelectorAll('[data-after]'));
+const mailLocked = document.querySelector('#mail-locked');
+const mailToggle = document.querySelector('#mail-toggle');
 const christmasTree = document.querySelector('#christmas-tree');
 const christmasLetter = document.querySelector('#christmas-letter');
 const christmasLetterTitle = document.querySelector('#christmas-letter-title');
@@ -189,6 +191,13 @@ function makeBonusGallery() {
 }
 
 let animationTimer;
+function setMailExpanded(expanded) {
+  secretMail.dataset.expanded = String(expanded);
+  mailToggle.setAttribute('aria-expanded', String(expanded));
+}
+
+mailToggle.addEventListener('click', () => setMailExpanded(secretMail.dataset.expanded !== 'true'));
+
 function jumpToLetter(label, summary, celebrate = false) {
   const button = document.createElement('button');
   button.type = 'button';
@@ -196,6 +205,7 @@ function jumpToLetter(label, summary, celebrate = false) {
   button.textContent = label;
   button.addEventListener('click', () => {
     preview.close();
+    if (summary !== christmasLetterTitle) setMailExpanded(true);
     summary.focus();
     if (celebrate) christmasTree.classList.add('is-celebrating');
   });
@@ -258,6 +268,8 @@ function render() {
   countdown.hidden = available === total;
   if (available < total) countdown.textContent = formatCountdown(openingTimes[available] - time);
   secretMail.hidden = unwrapped < 4;
+  mailToggle.hidden = secretMail.hidden;
+  mailLocked.hidden = !secretMail.hidden;
   secretLetters.forEach((letter) => { letter.hidden = unwrapped < Number(letter.dataset.after); });
   const christmas = available === total && opened.has(total);
   christmasLetter.hidden = !christmas;

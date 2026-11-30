@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="album.css?v=homescreen">
 <link rel="stylesheet" href="bonus.css">
 <link rel="stylesheet" href="sleigh.css?v=schlittenflug">
-<link rel="stylesheet" href="winter.css?v=briefbaum">
+<link rel="stylesheet" href="winter.css?v=handypost">
 </head>
 <body>
 <main>
@@ -38,6 +38,14 @@
     </details>
   </div>
   <aside class="header-post" aria-label="Weihnachtsbaum und Briefe">
+    <div id="mail-locked" class="mobile-mail-entry">
+      <strong>Lottis geheime Post</strong>
+      <small>Der erste Brief kommt nach 4 ausgepackten Türchen.</small>
+    </div>
+    <button id="mail-toggle" class="mobile-mail-entry" type="button" aria-controls="secret-mail" aria-expanded="false" hidden>
+      <strong>Lottis geheime Post</strong>
+      <small>Briefe ansehen <span aria-hidden="true">⌄</span></small>
+    </button>
     <div id="christmas-tree" class="christmas-tree" aria-hidden="true">
       <img src="weihnachtsbaum.png" alt="" width="402" height="560">
       <span class="tree-bulb" style="--x:43%;--y:32%;--i:0"></span>
@@ -148,6 +156,6 @@
   <div id="sticker-cards"></div>
   <p class="whatsapp-help">Speichere dein Lieblingsmotiv in Fotos. Öffne dann einen WhatsApp-Chat und wähle im Sticker-Menü „Erstellen“, um das Bild hinzuzufügen.</p>
 </dialog>
-<script src="album.js?v=briefbaum"></script>
+<script src="album.js?v=handypost"></script>
 </body>
 </html>
