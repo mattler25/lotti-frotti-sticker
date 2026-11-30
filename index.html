@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="album.css?v=homescreen">
 <link rel="stylesheet" href="bonus.css">
 <link rel="stylesheet" href="sleigh.css?v=schlittenflug">
+<link rel="stylesheet" href="winter.css?v=1">
 </head>
 <body>
 <main>
@@ -47,6 +48,72 @@
   <progress id="progress" max="24" value="0" aria-label="Ausgepackte Türchen"></progress>
   <div id="grid"></div>
 </section>
+<section id="secret-mail" class="secret-mail" aria-labelledby="mail-title" hidden>
+  <h2 id="mail-title">Lottis geheime Post</h2>
+  <details class="winter-envelope" data-after="4" hidden>
+    <summary><span aria-hidden="true">✉</span> Der erste Bastelabend</summary>
+    <p>Hallo Maus! Frotti und ich wollten dir Sticker schenken, die sich ein bisschen nach uns anfühlen. Beim ersten Bastelabend haben wir länger über Frottis Lächeln diskutiert, als wir gebraucht haben, um drei Tassen Tee zu trinken. Jetzt grinst er genau richtig.</p>
+    <p>Deine Lotti</p>
+    <p class="frotti-ps">P.S. Ich hab nur so breit gegrinst, weil es Kekse gab! – Frotti</p>
+  </details>
+  <details class="winter-envelope" data-after="8" hidden>
+    <summary><span aria-hidden="true">✉</span> Glitzer überall</summary>
+    <p>Hallo Maus! Heute ist beim Basteln die Glitzerdose umgekippt. Ein bisschen davon hängt noch an meinen Ohren. Frotti behauptet, das sei Absicht und gehöre zu seiner neuen Weihnachtskollektion.</p>
+    <p>Deine Lotti</p>
+    <p class="frotti-ps">P.S. Hab sogar Glitzer an den Füßen. Sehr festlich. – Frotti</p>
+  </details>
+  <details class="winter-envelope" data-after="12" hidden>
+    <summary><span aria-hidden="true">✉</span> Halbzeit auf dem Sofa</summary>
+    <p>Hallo Maus! Heute haben wir die halbfertigen Sticker unter einer Decke auf dem Sofa angeschaut. Bei Frottis Schnarch-Sticker musste ich lachen. Er war neben mir tatsächlich eingeschlafen und hat sich genauso angehört.</p>
+    <p>Deine Lotti</p>
+    <p class="frotti-ps">P.S. Das war Recherche. – Frotti</p>
+  </details>
+  <details class="winter-envelope" data-after="16" hidden>
+    <summary><span aria-hidden="true">✉</span> Endspurt mit Keksdose</summary>
+    <p>Hallo Maus! Die letzten Sticker sind fast fertig. Ich wollte Frotti das Geschenkpapier reichen und habe ihm aus Versehen den Rest der Keksdose hingehalten. Als ich wieder hingeschaut habe, war das Päckchen eingepackt und die Dose leer.</p>
+    <p>Deine Lotti</p>
+    <p class="frotti-ps">P.S. Mehr sag ich dazu nur im Beisein meiner Keksdose. – Frotti</p>
+  </details>
+</section>
+<section class="winter-yard" aria-label="Frottis und Lottis Wintergarten">
+  <div class="winter-stage">
+    <span class="winter-drift" aria-hidden="true"></span>
+    <div class="snowman-scene">
+      <button id="snowman" class="snowman" type="button" aria-label="Den Schneemann antippen">
+        <span class="snowman-hat" aria-hidden="true"></span>
+        <span class="snowman-head" aria-hidden="true"></span>
+        <span class="snowman-body" aria-hidden="true"></span>
+        <span class="snowman-scarf" aria-hidden="true"></span>
+        <span class="snowman-carrot" aria-hidden="true"></span>
+        <span class="snowman-frotti frotti-face" aria-hidden="true"></span>
+      </button>
+      <span id="snowman-message" class="winter-sr-only" role="status"></span>
+    </div>
+    <div class="tree-scene">
+      <div id="christmas-tree" class="christmas-tree" aria-hidden="true">
+        <span class="tree-star">✦</span>
+        <span class="tree-green"></span>
+        <span class="tree-string tree-string-top"></span>
+        <span class="tree-string tree-string-bottom"></span>
+        <span class="tree-bulb" style="--x:37%;--y:46%;--i:0"></span>
+        <span class="tree-bulb" style="--x:50%;--y:49%;--i:1"></span>
+        <span class="tree-bulb" style="--x:64%;--y:45%;--i:2"></span>
+        <span class="tree-bulb" style="--x:26%;--y:62%;--i:3"></span>
+        <span class="tree-bulb" style="--x:42%;--y:67%;--i:4"></span>
+        <span class="tree-bulb" style="--x:59%;--y:67%;--i:5"></span>
+        <span class="tree-bulb" style="--x:75%;--y:61%;--i:6"></span>
+      </div>
+    </div>
+    <details id="christmas-letter" class="winter-envelope christmas-letter" hidden>
+        <summary id="christmas-letter-title"><span aria-hidden="true">✉</span> Ein Weihnachtsbrief für dich</summary>
+        <p>Frohe Weihnachten, Maus!</p>
+        <p>Wir haben 24 kleine Stücke von unserem Alltag für dich eingepackt: ein bisschen Quatsch, ganz viel Gemütlichkeit und mehr Kaffee, als Frotti zugeben mag. Jetzt dürfen unsere Sticker mit in deine Chats und dich auch nach Weihnachten zum Lächeln bringen.</p>
+        <p>Heute wünschen wir dir einen Abend mit warmen Füßen, leckeren Keksen und jemandem zum Ankuscheln. Wir drücken dich!</p>
+        <p>Deine Lotti und dein Frotti</p>
+        <p class="frotti-ps">P.S. Den letzten Keks hab ich dir aufgehoben. Wirklich! – Frotti</p>
+    </details>
+  </div>
+</section>
 <footer class="app-footer">
   <details>
     <summary>Stickerbuch als App nutzen</summary>
@@ -75,6 +142,13 @@
     </div>
   </div>
 </div>
+<div id="snowball-scene" class="snowball-scene" hidden>
+  <button id="snowball" class="snowball" type="button" aria-label="Den Schneeball antippen"></button>
+  <span class="snowball-puff" aria-hidden="true"></span>
+  <span class="snowball-frotti frotti-face" aria-hidden="true"></span>
+  <span class="snowball-surprise" aria-hidden="true">!</span>
+</div>
+<span id="snowball-message" class="winter-sr-only" role="status"></span>
 <dialog id="preview" aria-labelledby="sticker-title">
   <div class="dialog-heading">
     <h2 id="sticker-title"></h2>
@@ -91,6 +165,6 @@
   <div id="sticker-cards"></div>
   <p class="whatsapp-help">Speichere dein Lieblingsmotiv in Fotos. Öffne dann einen WhatsApp-Chat und wähle im Sticker-Menü „Erstellen“, um das Bild hinzuzufügen.</p>
 </dialog>
-<script src="album.js?v=homescreen"></script>
+<script src="album.js?v=winterpost"></script>
 </body>
 </html>

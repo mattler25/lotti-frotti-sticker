@@ -43,6 +43,11 @@ const gift = document.querySelector('#gift-opening');
 const replay = document.querySelector('#reset-preview');
 const sleigh = document.querySelector('#sleigh');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const secretMail = document.querySelector('#secret-mail');
+const secretLetters = Array.from(secretMail.querySelectorAll('[data-after]'));
+const christmasTree = document.querySelector('#christmas-tree');
+const christmasLetter = document.querySelector('#christmas-letter');
+const christmasLetterTitle = document.querySelector('#christmas-letter-title');
 const tileStates = [];
 const tiles = openingTimes.map((_, index) => {
   const tile = document.createElement('button');
@@ -184,6 +189,19 @@ function makeBonusGallery() {
 }
 
 let animationTimer;
+function jumpToLetter(label, summary, celebrate = false) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'action';
+  button.textContent = label;
+  button.addEventListener('click', () => {
+    preview.close();
+    summary.focus();
+    if (celebrate) christmasTree.classList.add('is-celebrating');
+  });
+  return button;
+}
+
 function showDoor(day) {
   if (now() < openingTimes[day - 1] || preview.open) return;
   const firstOpen = !opened.has(day);
@@ -192,7 +210,13 @@ function showDoor(day) {
   title.textContent = day === 24 ? 'Frohe Weihnachten!' : 'Türchen ' + day;
   const cards = [makeCard(day, day === 24 ? 'Weihnachtssticker' : 'Sticker ' + day)];
   if (day === 6 || day === 24) cards.unshift(holidayGreeting(day));
-  if (day === 24) cards.push(makeBonusGallery());
+  if (day === 24) {
+    cards.splice(1, 0, jumpToLetter('Zum Weihnachtsbrief am Baum', christmasLetterTitle, firstOpen));
+    cards.push(makeBonusGallery());
+  } else if (firstOpen) {
+    const newLetter = secretLetters.find((letter) => Number(letter.dataset.after) === progress.value);
+    if (newLetter) cards.unshift(jumpToLetter('Lotti hat dir einen Brief geschrieben!', newLetter.querySelector('summary')));
+  }
   const animate = firstOpen && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   cardList.replaceChildren(...cards);
   cardList.hidden = animate;
@@ -233,6 +257,16 @@ function render() {
   if (status.textContent !== message) status.textContent = message;
   countdown.hidden = available === total;
   if (available < total) countdown.textContent = formatCountdown(openingTimes[available] - time);
+  secretMail.hidden = unwrapped < 4;
+  secretLetters.forEach((letter) => { letter.hidden = unwrapped < Number(letter.dataset.after); });
+  const christmas = available === total && opened.has(total);
+  christmasLetter.hidden = !christmas;
+  if (christmas && !('lit' in christmasTree.dataset)) christmasTree.dataset.lit = '';
+  if (!christmas && 'lit' in christmasTree.dataset) {
+    delete christmasTree.dataset.lit;
+    christmasTree.classList.remove('is-celebrating');
+    christmasLetter.open = false;
+  }
 
   tiles.forEach((tile, index) => {
     const day = index + 1;
@@ -302,8 +336,10 @@ function flySleigh() {
   sleigh.style.setProperty('--start-y', start + 'vh');
   sleigh.style.setProperty('--mid-y', middle + 'vh');
   sleigh.style.setProperty('--end-y', end + 'vh');
-  sleigh.style.setProperty('--flight-duration', (6 + Math.random() * 2) + 's');
+  const duration = 6 + Math.random() * 2;
+  sleigh.style.setProperty('--flight-duration', duration + 's');
   sleigh.hidden = false;
+  if (Math.random() < .48) setTimeout(dropSnowball, duration * 560);
 }
 
 function scheduleFlight(minimum, variation) {
@@ -321,10 +357,70 @@ function finishFlight(event) {
 
 sleigh.addEventListener('animationend', finishFlight);
 sleigh.addEventListener('animationcancel', finishFlight);
-scheduleFlight(5000, 6500);
 
 const mascots = document.querySelector('#mascots');
 mascots.addEventListener('click', () => mascots.classList.add('is-hopping'));
 mascots.addEventListener('animationend', (event) => {
   if (event.animationName === 'mascot-spark') mascots.classList.remove('is-hopping');
 });
+
+const snowman = document.querySelector('#snowman');
+const snowmanMessage = document.querySelector('#snowman-message');
+snowman.addEventListener('click', () => {
+  snowmanMessage.textContent = '';
+  snowman.classList.add('is-rescuing');
+});
+snowman.addEventListener('animationend', (event) => {
+  if (event.animationName !== 'frotti-rescue' && event.animationName !== 'frotti-appear') return;
+  snowman.classList.remove('is-rescuing');
+  snowmanMessage.textContent = 'Frotti hat dem Schneemann die Karottennase wieder angesteckt!';
+});
+
+const snowballScene = document.querySelector('#snowball-scene');
+const snowball = document.querySelector('#snowball');
+const snowballMessage = document.querySelector('#snowball-message');
+let snowballTimer;
+let returnFocus;
+
+function dismissSnowball() {
+  if (document.activeElement === snowball) returnFocus?.focus();
+  snowballScene.hidden = true;
+  snowballScene.classList.remove('is-bursting');
+  snowball.hidden = false;
+}
+
+function waitForSnowballExpiry() {
+  if (document.activeElement === snowball) {
+    snowballTimer = setTimeout(waitForSnowballExpiry, 3000);
+  } else {
+    dismissSnowball();
+  }
+}
+
+function dropSnowball() {
+  if (sleigh.hidden || document.hidden || preview.open || reducedMotion.matches || !snowballScene.hidden) return;
+  const bounds = sleigh.getBoundingClientRect();
+  const leftward = sleigh.dataset.direction === 'left';
+  const sourceX = bounds.left + bounds.width * (leftward ? .72 : .28);
+  const sourceY = bounds.top + bounds.height * .54;
+  const left = Math.max(10, Math.min(innerWidth - 70, sourceX + (leftward ? 10 : -65)));
+  const top = Math.max(12, Math.min(innerHeight - 72, sourceY + 112));
+  snowballScene.style.setProperty('--landing-x', left + 'px');
+  snowballScene.style.setProperty('--landing-y', top + 'px');
+  snowballScene.style.setProperty('--drop-x', sourceX - left - 28 + 'px');
+  snowballScene.style.setProperty('--drop-y', sourceY - top - 28 + 'px');
+  returnFocus = document.activeElement;
+  snowballMessage.textContent = 'Lotti hat einen Schneeball fallen lassen.';
+  snowballScene.hidden = false;
+  snowballTimer = setTimeout(waitForSnowballExpiry, 9500);
+}
+
+snowball.addEventListener('click', () => {
+  clearTimeout(snowballTimer);
+  if (document.activeElement === snowball) returnFocus?.focus();
+  snowball.hidden = true;
+  snowballScene.classList.add('is-bursting');
+  snowballMessage.textContent = 'Platsch! Frotti guckt erschrocken aus dem Schnee.';
+  snowballTimer = setTimeout(dismissSnowball, 1450);
+});
+scheduleFlight(5000, 6500);
