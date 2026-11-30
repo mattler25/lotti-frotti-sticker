@@ -322,3 +322,9 @@ function finishFlight(event) {
 sleigh.addEventListener('animationend', finishFlight);
 sleigh.addEventListener('animationcancel', finishFlight);
 scheduleFlight(5000, 6500);
+
+const mascots = document.querySelector('#mascots');
+mascots.addEventListener('click', () => mascots.classList.add('is-hopping'));
+mascots.addEventListener('animationend', (event) => {
+  if (event.animationName === 'mascot-spark') mascots.classList.remove('is-hopping');
+});
